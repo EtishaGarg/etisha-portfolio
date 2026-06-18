@@ -1,0 +1,45 @@
+---
+import PostPreviewCard from "../components/PostPreviewCard.astro";
+import { launchPostPreviews } from "../data/post-previews";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Launches | Etisha Garg"
+  description="Launch narrative, content coordination, distribution, and amplification work by Etisha Garg, a Developer Marketing and Growth Consultant."
+  ogTitle="Launch Work by Etisha Garg"
+  ogDescription="Coordinated launch storytelling across narrative, content, distribution, and amplification."
+>
+  <section class="page-intro">
+    <p class="eyebrow">Work</p>
+    <h1 class="page-title">Launches</h1>
+    <p class="lede">
+      Launch stories shaped across narrative, content, distribution, and
+      amplification.
+    </p>
+  </section>
+
+  <section class="post-grid" aria-label="Mem0 fundraising launch posts">
+    {
+      launchPostPreviews.map((post) => (
+        <PostPreviewCard post={post} showDates={false} />
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .post-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 55rem) {
+    .post-grid {
+      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

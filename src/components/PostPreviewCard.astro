@@ -1,0 +1,259 @@
+---
+import type { PostPreview } from "../data/post-previews";
+
+interface Props {
+  post: PostPreview;
+  showDates?: boolean;
+}
+
+const { post, showDates = true } = Astro.props;
+---
+
+<article class:list={["post-card", { unavailable: post.unavailable }]}>
+  <header>
+    {
+      post.avatarUrl ? (
+        <img
+          class="avatar"
+          src={post.avatarUrl}
+          alt=""
+          width="44"
+          height="44"
+          loading="lazy"
+        />
+      ) : (
+        <span class="avatar placeholder" aria-hidden="true">
+          in
+        </span>
+      )
+    }
+    <div>
+      <p class="author">{post.authorName}</p>
+      <p class="author-meta">{post.authorMeta}</p>
+    </div>
+    <span class="platform">{post.platform}</span>
+  </header>
+
+  <p class="post-body">{post.body}</p>
+
+  {
+    post.mediaUrl && (
+      <img
+        class="post-media"
+        src={post.mediaUrl}
+        alt={post.mediaAlt ?? ""}
+        loading="lazy"
+      />
+    )
+  }
+  {
+    post.unavailable && (
+      <div class="unavailable-preview">
+        <span aria-hidden="true">in</span>
+        <p>LinkedIn post preview unavailable</p>
+      </div>
+    )
+  }
+
+  {showDates && <p class="published">{post.publishedAt}</p>}
+
+  {
+    post.metrics.length > 0 ? (
+      <>
+        <dl class="metrics">
+          {post.metrics.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {showDates && (
+          <p class="captured">
+            Public metrics captured {post.metricsCapturedAt}
+          </p>
+        )}
+      </>
+    ) : (
+      <p class="metrics-unavailable">
+        The supplied post is no longer publicly available, so its engagement
+        statistics cannot be verified.
+      </p>
+    )
+  }
+
+  <a
+    class="post-link"
+    href={post.url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View original post <span aria-hidden="true">↗</span>
+    <span class="sr-only"> (opens in a new tab)</span>
+  </a>
+</article>
+
+<style>
+  .post-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .post-card > header {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .avatar {
+    border-radius: 50%;
+    height: 2.75rem;
+    object-fit: cover;
+    width: 2.75rem;
+  }
+
+  .avatar.placeholder {
+    align-items: center;
+    background: #0a66c2;
+    color: white;
+    display: flex;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    justify-content: center;
+  }
+
+  .author {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .author-meta,
+  .published,
+  .captured {
+    color: var(--color-muted);
+    font-size: 0.72rem;
+  }
+
+  .platform {
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.45rem;
+    text-transform: uppercase;
+  }
+
+  .post-body {
+    font-size: 0.95rem;
+    margin-top: 1.25rem;
+    white-space: pre-line;
+  }
+
+  .post-media {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-line);
+    height: auto;
+    margin-top: 1.25rem;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .unavailable-preview {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    background: color-mix(in srgb, #0a66c2 6%, var(--color-paper));
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+
+  .unavailable-preview span {
+    align-items: center;
+    background: #0a66c2;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+  }
+
+  .unavailable-preview p {
+    font-size: 0.78rem;
+  }
+
+  .published {
+    margin-top: 1rem;
+  }
+
+  .metrics {
+    border-block: 1px solid var(--color-line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+    margin-top: 0.85rem;
+    padding-block: 0.8rem;
+  }
+
+  .metrics div + div {
+    border-left: 1px solid var(--color-line);
+    padding-left: 0.65rem;
+  }
+
+  .metrics dt {
+    color: var(--color-muted);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+  }
+
+  .metrics dd {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin-top: 0.15rem;
+  }
+
+  .captured {
+    margin-top: 0.55rem;
+  }
+
+  .metrics-unavailable {
+    border-block: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    margin-top: 1rem;
+    padding-block: 0.85rem;
+  }
+
+  .post-link {
+    color: var(--color-accent-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 25rem) {
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0.75rem;
+    }
+
+    .metrics div:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+</style>

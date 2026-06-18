@@ -1,0 +1,220 @@
+---
+import { bookingLink } from "../data/work";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const capabilities = [
+  {
+    number: "01",
+    title: "Technical writing",
+    description:
+      "Tutorials, articles, and explainers that make complex products useful to developers.",
+    href: "/developer-education#articles",
+  },
+  {
+    number: "02",
+    title: "Technical videos",
+    description:
+      "Developer-first walkthroughs and product education built around real workflows.",
+    href: "/developer-education#videos",
+  },
+  {
+    number: "03",
+    title: "Launches",
+    description:
+      "Narrative, content coordination, distribution, and amplification for important company moments.",
+    href: "/launches",
+  },
+  {
+    number: "04",
+    title: "Influencer collaborations",
+    description:
+      "Creator research, negotiation, briefing, coordination, and performance tracking.",
+  },
+  {
+    number: "05",
+    title: "Social media content",
+    description:
+      "Technically grounded posts shaped for the way developer audiences discover and share ideas.",
+    href: "/social-content",
+  },
+  {
+    number: "06",
+    title: "Community",
+    description:
+      "Developer relationships and programs that turn product users into an active community.",
+    href: "/meetups",
+  },
+  {
+    number: "07",
+    title: "In-person events",
+    description:
+      "Meetups and developer experiences designed to create useful, direct product engagement.",
+    href: "/meetups",
+  },
+  {
+    number: "08",
+    title: "Talks",
+    description:
+      "Technical sessions and practical stories delivered for developer audiences.",
+  },
+];
+---
+
+<BaseLayout
+  title="Etisha Garg | Developer Marketing and Growth Consultant"
+  description="Etisha Garg is a Developer Marketing and Growth Consultant working across technical education, launches, social content, community, and developer growth."
+  ogDescription="Developer marketing and growth for AI and developer-tool companies."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Developer Marketing and Growth Consultant</p>
+      <h1 id="hero-title">Hi, I’m Etisha.</h1>
+      <p class="lede">
+        I help AI and developer-tool companies teach developers, tell stronger
+        product stories, and launch work worth paying attention to.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#capabilities">What I do</a>
+        <a
+          class="button button-secondary"
+          href={bookingLink.url}
+          target="_blank"
+          rel="noopener noreferrer">Book a conversation</a
+        >
+      </div>
+    </div>
+    <img
+      src="/etisha-garg-profile.jpg"
+      alt="Etisha Garg"
+      width="460"
+      height="460"
+    />
+  </section>
+
+  <section
+    class="capabilities"
+    id="capabilities"
+    aria-labelledby="capabilities-title"
+  >
+    <header>
+      <p class="eyebrow">What I do</p>
+      <h2 id="capabilities-title">
+        Developer marketing and growth, end to end
+      </h2>
+    </header>
+
+    <div class="capability-grid">
+      {
+        capabilities.map(({ number, title, description, href }) => (
+          <article>
+            <span>{number}</span>
+            <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+            <p>{description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    align-items: center;
+    display: grid;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .hero img {
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    width: min(100%, 28rem);
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 7vw, 5.8rem);
+    margin: 0.7rem 0 0;
+    max-width: 68rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .capabilities {
+    border-top: 1px solid var(--color-line);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .capabilities header {
+    margin-bottom: 2rem;
+  }
+
+  .capabilities h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-top: 0.55rem;
+  }
+
+  .capability-grid {
+    border-top: 1px solid var(--color-line);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capability-grid article {
+    border-bottom: 1px solid var(--color-line);
+    min-width: 0;
+    padding-block: 1.5rem;
+  }
+
+  .capability-grid span {
+    color: var(--color-accent-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .capability-grid h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    margin-top: 0.5rem;
+  }
+
+  .capability-grid h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .capability-grid h3 a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .capability-grid p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-top: 0.65rem;
+    max-width: 31rem;
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+    }
+
+    .capability-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .capability-grid article:nth-child(odd) {
+      padding-right: 2rem;
+    }
+
+    .capability-grid article:nth-child(even) {
+      border-left: 1px solid var(--color-line);
+      padding-left: 2rem;
+    }
+  }
+</style>

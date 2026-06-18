@@ -1,0 +1,106 @@
+---
+import type { WorkItem } from "../data/work";
+import Stats from "./Stats.astro";
+
+interface Props {
+  items: WorkItem[];
+  unavailablePlatforms?: string[];
+}
+
+const { items, unavailablePlatforms = [] } = Astro.props;
+const primary = items[0];
+if (!primary) {
+  throw new Error("A launch presentation requires at least one approved item.");
+}
+const stats = items.find((item) => item.stats)?.stats;
+---
+
+<article class="launch-card">
+  <div>
+    <p class="eyebrow">{primary.companyText} · Launch</p>
+    <h3>Mem0 fundraising announcement</h3>
+    <p class="description">
+      I helped shape and deliver Mem0's fundraising announcement end to end,
+      contributing to the narrative, content coordination, distribution, and
+      amplification.
+    </p>
+    <p class="contribution">
+      <strong>Contribution</strong>
+      Helped develop the narrative and coordinate the content, distribution, and amplification
+      from end to end.
+    </p>
+  </div>
+  <div class="launch-links" aria-label="Fundraising announcement links">
+    {
+      items.map((item) => (
+        <a href={item.url} target="_blank" rel="noopener noreferrer">
+          View on {item.platform === "x" ? "X" : "LinkedIn"}
+          <span aria-hidden="true"> ↗</span>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      ))
+    }
+    {
+      unavailablePlatforms.map((platform) => (
+        <span class="unavailable-link">
+          {platform} source currently unavailable
+        </span>
+      ))
+    }
+  </div>
+  <Stats category="launch" stats={stats} />
+</article>
+
+<style>
+  .launch-card {
+    border-top: 1px solid var(--color-line);
+    padding-block: 1.5rem 2rem;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin: 0.65rem 0 0;
+  }
+
+  .description,
+  .contribution {
+    color: var(--color-muted);
+    margin: 0.75rem 0 0;
+    max-width: 44rem;
+  }
+
+  .contribution {
+    font-size: 0.86rem;
+  }
+
+  .contribution strong {
+    color: var(--color-ink);
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+  }
+
+  .launch-links {
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  .launch-links a {
+    color: var(--color-accent-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .unavailable-link {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+</style>

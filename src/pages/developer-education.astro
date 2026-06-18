@@ -1,0 +1,130 @@
+---
+import WorkCard from "../components/WorkCard.astro";
+import { educationItems } from "../data/work";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const articleItems = educationItems
+  .filter(({ format }) => format === "blog")
+  .sort(
+    (a, b) =>
+      Number(a.id === "education-swift-unit-testing") -
+      Number(b.id === "education-swift-unit-testing"),
+  );
+
+const groups = [
+  {
+    id: "videos",
+    title: "Videos",
+    items: educationItems.filter(({ format }) => format === "video"),
+  },
+  {
+    id: "tutorials",
+    title: "Tutorials",
+    items: educationItems.filter(({ format }) => format === "tutorial"),
+  },
+  {
+    id: "articles",
+    title: "Articles",
+    items: articleItems,
+  },
+].filter(({ items }) => items.length > 0);
+---
+
+<BaseLayout
+  title="Developer Education | Etisha Garg"
+  description="Developer education by Etisha Garg that turns complex AI and developer tools into practical workflows developers can understand and apply."
+  ogTitle="Developer Education by Etisha Garg"
+  ogDescription="Complex AI and developer tools translated into practical workflows developers can understand and apply."
+>
+  <section class="page-intro">
+    <p class="eyebrow">Work</p>
+    <h1 class="page-title">Developer Education</h1>
+    <p class="lede">
+      Technical education I researched, wrote, and produced to help developers
+      understand new tools through practical workflows and clear explanations.
+    </p>
+  </section>
+
+  <nav class="format-nav" aria-label="Developer education formats">
+    {groups.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+  </nav>
+
+  {
+    groups.map(({ id, title, items }) => (
+      <>
+        <section class="work-group" id={id} aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <div class="work-grid">
+            {items.map((item) => (
+              <WorkCard item={item} />
+            ))}
+          </div>
+        </section>
+        {id === "videos" && (
+          <div class="youtube-link">
+            <a
+              class="button"
+              href="https://www.youtube.com/@EtishaGarg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit my YouTube channel
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
+      </>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .format-nav {
+    border-block: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .format-nav a {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .format-nav a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .work-group {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    scroll-margin-top: 2rem;
+  }
+
+  .work-group + .work-group {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .work-group > h2 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .work-grid {
+    display: grid;
+    gap: 0 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .youtube-link {
+    padding-block: 0 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

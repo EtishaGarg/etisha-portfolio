@@ -1,0 +1,157 @@
+---
+import { workCtas, workDescriptions } from "../data/copy";
+import type { WorkItem } from "../data/work";
+import Stats from "./Stats.astro";
+
+interface Props {
+  item: WorkItem;
+  description?: string;
+  cta?: string;
+}
+
+const {
+  item,
+  description = workDescriptions[item.id],
+  cta = workCtas[item.format],
+} = Astro.props;
+
+const youtubeId =
+  item.platform === "youtube"
+    ? new URL(item.url).hostname === "youtu.be"
+      ? new URL(item.url).pathname.slice(1)
+      : new URL(item.url).searchParams.get("v")
+    : null;
+const thumbnail = youtubeId
+  ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+  : null;
+---
+
+<article class="work-card">
+  {
+    thumbnail && (
+      <a
+        class="thumbnail"
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Watch ${item.title}`}
+      >
+        <img src={thumbnail} alt="" loading="lazy" width="480" height="360" />
+        <span aria-hidden="true">Play</span>
+      </a>
+    )
+  }
+  <div class="card-meta">
+    <span>{item.companyText}</span>
+    <span aria-hidden="true">·</span>
+    <span>{item.format.replace("-", " ")}</span>
+  </div>
+  <h3>
+    <a href={item.url} target="_blank" rel="noopener noreferrer">
+      {item.title}
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </h3>
+  {description && <p class="description">{description}</p>}
+  <a
+    class="card-link"
+    href={item.url}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {cta}<span aria-hidden="true"> ↗</span>
+    <span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  {item.category === "launch" && <Stats category="launch" stats={item.stats} />}
+  {
+    item.category === "social-content" && (
+      <Stats category="social-content" stats={item.stats} />
+    )
+  }
+</article>
+
+<style>
+  .work-card {
+    border-top: 1px solid var(--color-line);
+    min-width: 0;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .thumbnail {
+    aspect-ratio: 16 / 9;
+    background: var(--color-line);
+    display: block;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .thumbnail img {
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    transition: transform 200ms ease;
+    width: 100%;
+  }
+
+  .thumbnail:hover img {
+    transform: scale(1.02);
+  }
+
+  .thumbnail span {
+    background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    bottom: 0.75rem;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.45rem 0.65rem;
+    position: absolute;
+    right: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .card-meta {
+    color: var(--color-accent-dark);
+    display: flex;
+    font-size: 0.7rem;
+    font-weight: 700;
+    gap: 0.45rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    margin: 0.65rem 0 0;
+  }
+
+  h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .description {
+    color: var(--color-muted);
+    margin: 0.7rem 0 0;
+    max-width: 40rem;
+  }
+
+  .card-link {
+    color: var(--color-accent-dark);
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .card-link:hover {
+    color: var(--color-ink);
+  }
+</style>

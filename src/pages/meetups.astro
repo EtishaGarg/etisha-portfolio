@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const meetupGroups = [
+  {
+    id: "delhi-april-2024",
+    location: "Delhi",
+    date: "April 2024",
+    series: "Swift Anytime",
+    sourceUrl: null,
+    images: Array.from(
+      { length: 6 },
+      (_, index) => `/meetups/delhi-2024-0${index + 1}.png`,
+    ),
+  },
+  {
+    id: "delhi-april-2023",
+    location: "Delhi",
+    date: "April 2023",
+    series: "Swift Anytime",
+    sourceUrl: null,
+    images: Array.from(
+      { length: 6 },
+      (_, index) => `/meetups/delhi-2023-0${index + 1}.webp`,
+    ),
+  },
+  {
+    id: "bangalore-december-2022",
+    location: "Bangalore",
+    date: "December 2022",
+    series: "Swift Anytime",
+    sourceUrl: null,
+    images: Array.from(
+      { length: 6 },
+      (_, index) => `/meetups/bangalore-2022-0${index + 1}.webp`,
+    ),
+  },
+  {
+    id: "bangalore-november-2022",
+    location: "Bangalore",
+    date: "November 2022",
+    series: "ArcanaWeb3Now",
+    sourceUrl: "https://x.com/GargEtisha/status/1595056930590162946?s=20",
+    images: [
+      "/meetups/bangalore-november-2022-01.jpg",
+      "/meetups/bangalore-november-2022-02.jpg",
+      "/meetups/bangalore-november-2022-03.jpg",
+    ],
+  },
+  {
+    id: "delhi-september-2022",
+    location: "Delhi",
+    date: "September 2022",
+    series: "Swift Anytime",
+    sourceUrl: null,
+    images: [
+      "/meetups/delhi-2022-01.webp",
+      "/meetups/delhi-2022-02.jpg",
+      "/meetups/delhi-2022-03.jpg",
+      "/meetups/delhi-2022-04.webp",
+      "/meetups/delhi-2022-05-replacement.jpg",
+      "/meetups/delhi-2022-06.webp",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Community & Events | Etisha Garg"
+  description="Community and event work by Etisha Garg that brings developers together through practical technical sessions and in-person learning."
+  ogTitle="Community & Events | Etisha Garg"
+  ogDescription="Developer communities brought together through practical technical sessions, shared learning, and in-person experiences."
+>
+  <section class="page-intro">
+    <p class="eyebrow">Community</p>
+    <h1 class="page-title">Community & Events</h1>
+    <p class="lede">
+      Bringing developer communities together through meetups I organise and
+      technical sessions I present.
+    </p>
+  </section>
+
+  <nav class="meetup-nav" aria-label="Meetup galleries">
+    {
+      meetupGroups.map(({ id, location, date }) => (
+        <a href={`#${id}`}>{`${location} · ${date}`}</a>
+      ))
+    }
+  </nav>
+
+  {
+    meetupGroups.map(({ id, location, date, series, sourceUrl, images }) => (
+      <section class="meetup" id={id} aria-labelledby={`${id}-title`}>
+        <header>
+          <p class="eyebrow">{date}</p>
+          <h2 id={`${id}-title`}>{location}</h2>
+          <p class="series">{series}</p>
+          {sourceUrl && (
+            <a
+              class="event-source"
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View original event post
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </header>
+        <div class="gallery">
+          {images.map((src, index) => (
+            <img
+              class:list={{
+                contain:
+                  src.includes("bangalore-november-2022-01") ||
+                  src.includes("delhi-2022-05-replacement"),
+              }}
+              src={src}
+              alt={`${location} ${series} meetup, ${date}, photo ${index + 1}`}
+              width="1280"
+              height="720"
+              loading={index > 1 ? "lazy" : "eager"}
+            />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .meetup-nav {
+    border-block: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+  }
+
+  .meetup-nav a {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .meetup-nav a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .meetup {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    scroll-margin-top: 2rem;
+  }
+
+  .meetup + .meetup {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .meetup header {
+    margin-bottom: 1.5rem;
+  }
+
+  .meetup h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-top: 0.45rem;
+  }
+
+  .series {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+  }
+
+  .event-source {
+    color: var(--color-accent-dark);
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.55rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .gallery img.contain {
+    background: var(--color-paper);
+    object-fit: contain;
+  }
+
+  @media (min-width: 42rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

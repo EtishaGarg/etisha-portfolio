@@ -1,0 +1,52 @@
+---
+import { bookingLink } from "../data/work";
+---
+
+<section class="closing-cta" aria-labelledby="closing-heading">
+  <p class="eyebrow">Get in touch</p>
+  <h2 id="closing-heading">Have something worth building together?</h2>
+  <p>Let’s start a conversation.</p>
+  <div>
+    <a
+      class="button"
+      href={bookingLink.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book a 30-minute conversation
+    </a>
+    <a
+      class="button button-secondary"
+      href="https://www.linkedin.com/in/etisha-garg/"
+      target="_blank"
+      rel="noopener noreferrer">Connect on LinkedIn</a
+    >
+  </div>
+</section>
+
+<style>
+  .closing-cta {
+    border-top: 1px solid var(--color-line);
+    margin-block: clamp(2.5rem, 5vw, 4.5rem);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    margin: 0.65rem 0 0;
+    max-width: 46rem;
+  }
+
+  p:not(.eyebrow) {
+    color: var(--color-muted);
+    font-size: 1.05rem;
+    margin: 1.5rem 0 0;
+  }
+
+  .closing-cta > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

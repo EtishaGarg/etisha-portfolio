@@ -1,0 +1,166 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const experiences = [
+  {
+    role: "Developer Marketing and Growth",
+    company: "Mem0",
+    companyUrl: "https://mem0.ai/",
+    dates: "September 2025 – February 2026",
+    location: "Remote",
+    description:
+      "Drove Mem0’s developer growth engine through developer-facing messaging, influencer partnerships, launches, GTM campaigns, long-form video initiatives, and work that improved how developers discovered and adopted Mem0.",
+  },
+  {
+    role: "Technical Educator",
+    company: "YouTube Channel",
+    companyUrl: "https://www.youtube.com/@EtishaGarg",
+    dates: "January 2019 – Present",
+    location: null,
+    description:
+      "I break down how AI is changing the way we build, from AI agents and LLMs to modern developer workflows. The channel covers practical AI projects, complex concepts explained simply, and tools including Claude Code, Codex, Pi, Amp, and more.",
+  },
+  {
+    role: "Co-Founder & Technical Educator",
+    company: "Swift Anytime",
+    companyUrl: "https://www.swiftanytime.com/",
+    dates: "June 2022 – August 2025",
+    location: "India",
+    description: null,
+  },
+  {
+    role: "Developer Advocate",
+    company: "Arcana Network",
+    companyUrl: "https://x.com/ArcanaNetwork",
+    dates: "June 2022 – March 2023",
+    location: "Remote",
+    description: null,
+  },
+  {
+    role: "Software Engineer - I",
+    company: "FICO",
+    companyUrl: "https://www.fico.com/en",
+    dates: "August 2020 – May 2022",
+    location: "Bangalore Urban, Karnataka, India",
+    description: null,
+  },
+];
+---
+
+<BaseLayout
+  title="Experience | Etisha Garg"
+  description="Etisha Garg's experience across developer education, developer marketing, growth, advocacy, and software engineering."
+  ogTitle="Experience | Etisha Garg"
+  ogDescription="Etisha Garg's work experience across developer marketing, education, growth, advocacy, and engineering."
+>
+  <section class="experience" aria-labelledby="experience-title">
+    <header>
+      <p class="eyebrow">Experience</p>
+      <h1 class="page-title" id="experience-title">Work experience</h1>
+    </header>
+
+    <div class="experience-list">
+      {
+        experiences.map(
+          ({ role, company, companyUrl, dates, location, description }) => (
+            <article>
+              <div class="experience-copy">
+                <p class="role">{role}</p>
+                <a
+                  class="company"
+                  href={companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {company}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+                {location && <p class="location">{location}</p>}
+                {description && <p class="description">{description}</p>}
+              </div>
+              <p class="dates">{dates}</p>
+            </article>
+          ),
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .experience {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .experience header {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .experience-list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience-list article {
+    align-items: flex-start;
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    padding-block: 1.35rem;
+  }
+
+  .role {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+  }
+
+  .company,
+  .location,
+  .dates {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    margin-top: 0.25rem;
+  }
+
+  .company {
+    display: inline-block;
+    text-underline-offset: 0.22em;
+  }
+
+  .company:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .dates {
+    flex: 0 0 auto;
+    text-align: right;
+  }
+
+  .experience-copy {
+    max-width: 42rem;
+  }
+
+  .location {
+    font-size: 0.75rem;
+  }
+
+  .description {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    margin-top: 0.85rem;
+    max-width: 40rem;
+  }
+
+  @media (max-width: 32rem) {
+    .experience-list article {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .dates {
+      margin-top: 0;
+      text-align: left;
+    }
+  }
+</style>

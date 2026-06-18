@@ -1,0 +1,103 @@
+---
+import PostPreviewCard from "../components/PostPreviewCard.astro";
+import { socialPostPreviews } from "../data/post-previews";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const interactionLabels = new Set([
+  "likes",
+  "reactions",
+  "comments",
+  "reposts",
+  "replies",
+]);
+
+const interactionTotal = (post: (typeof socialPostPreviews)[number]) =>
+  post.metrics.reduce((total, metric) => {
+    if (!interactionLabels.has(metric.label.toLowerCase())) return total;
+    return (
+      total + Number(metric.value.replaceAll(",", "").replace(/[^\d.]/g, ""))
+    );
+  }, 0);
+
+const sortByInteractions = (
+  posts: typeof socialPostPreviews,
+): typeof socialPostPreviews =>
+  [...posts].sort(
+    (left, right) => interactionTotal(right) - interactionTotal(left),
+  );
+
+const companyPosts = sortByInteractions(
+  socialPostPreviews.filter((post) => post.authorMeta === "@mem0ai"),
+);
+
+const founderPosts = sortByInteractions(
+  socialPostPreviews.filter((post) => post.authorMeta !== "@mem0ai"),
+);
+---
+
+<BaseLayout
+  title="Social Content | Etisha Garg"
+  description="Social content by Etisha Garg that translates technical products, research, and releases into platform-native stories for company and founder accounts."
+  ogTitle="Social Content by Etisha Garg"
+  ogDescription="Technical product ideas shaped into credible, platform-native stories for company and founder audiences."
+>
+  <section class="page-intro">
+    <p class="eyebrow">Work</p>
+    <h1 class="page-title">Social Content</h1>
+    <p class="lede">
+      Technical posts I wrote and produced for company and founder accounts,
+      translating product ideas, research, and releases into platform-native
+      stories.
+    </p>
+  </section>
+
+  <section class="content-group" aria-labelledby="company-content-heading">
+    <h2 id="company-content-heading">Company Content</h2>
+    <div class="post-grid">
+      {
+        companyPosts.map((post) => (
+          <PostPreviewCard post={post} showDates={false} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="content-group" aria-labelledby="founder-content-heading">
+    <h2 id="founder-content-heading">Founder-Led Content</h2>
+    <div class="post-grid">
+      {
+        founderPosts.map((post) => (
+          <PostPreviewCard post={post} showDates={false} />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .content-group {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .content-group + .content-group {
+    border-top: 1px solid var(--color-line);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .content-group > h2 {
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .post-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 55rem) {
+    .post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

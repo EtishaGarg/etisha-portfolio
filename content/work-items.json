@@ -1,0 +1,346 @@
+{
+  "socialLinks": [
+    {
+      "id": "social-x",
+      "label": "X",
+      "url": "https://x.com/GargEtisha"
+    },
+    {
+      "id": "social-linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/etisha-garg/"
+    },
+    {
+      "id": "social-youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@EtishaGarg"
+    },
+    {
+      "id": "social-github",
+      "label": "GitHub",
+      "url": "https://github.com/EtishaGarg"
+    }
+  ],
+  "contactLinks": [
+    {
+      "id": "contact-booking",
+      "label": "Book a 30-minute conversation",
+      "url": "https://cal.com/etisha-garg/30min"
+    }
+  ],
+  "workItems": [
+    {
+      "id": "education-cline-ai-coding-workflow",
+      "category": "developer-education",
+      "format": "video",
+      "title": "My new AI coding workflow to build apps fast",
+      "url": "https://www.youtube.com/watch?v=nBBcJ00ParY",
+      "platform": "youtube",
+      "companyText": "Cline",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": true,
+      "featuredOrder": 6
+    },
+    {
+      "id": "education-mem0-agent-memory-tutorial",
+      "category": "developer-education",
+      "format": "tutorial",
+      "title": "Building agent memory with Mem0",
+      "url": "https://github.com/NirDiamant/agents-towards-production/tree/main/tutorials/agent-memory-with-mem0",
+      "platform": "github",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the hands-on tutorial."
+      ],
+      "featured": true,
+      "featuredOrder": 1
+    },
+    {
+      "id": "education-mem0-context-aware-chatbots",
+      "category": "developer-education",
+      "format": "blog",
+      "title": "Context-aware chatbots with AI memory",
+      "url": "https://mem0.ai/blog/context-aware-chatbots-with-ai-memory",
+      "platform": "website",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote the technical article."
+      ],
+      "featured": true,
+      "featuredOrder": 2
+    },
+    {
+      "id": "education-swift-unit-testing",
+      "category": "developer-education",
+      "format": "blog",
+      "title": "Unit Testing in Swift [with Example]",
+      "url": "https://www.swiftanytime.com/blog/unit-testing-in-swift",
+      "platform": "website",
+      "companyText": "Swift Anytime",
+      "contributions": [
+        "Wrote the technical article and its sample SwiftUI unit-testing walkthrough."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-taskmaster-tutorial",
+      "category": "developer-education",
+      "format": "video",
+      "title": "TaskMaster tutorial",
+      "url": "https://youtu.be/7w7kd-4ew2I?si=kDCMXC-PZfa7SpsP",
+      "platform": "youtube",
+      "companyText": "TaskMaster",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-harness-engineering",
+      "category": "developer-education",
+      "format": "video",
+      "title": "Harness Engineering: Every AI Engineer Needs This",
+      "url": "https://youtu.be/0dbDS_yeD6Q?si=7NvlO8GlyvxSTIOa",
+      "platform": "youtube",
+      "companyText": "AI Engineering",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-mcp-coding-errors",
+      "category": "developer-education",
+      "format": "video",
+      "title": "This MCP is INSANE...How I reduced 90% of my AI Coding Errors",
+      "url": "https://youtu.be/FmUkuzcoTDU?si=aAV-VcH6ErzBv6-h",
+      "platform": "youtube",
+      "companyText": "MCP",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-pi-coding-agent",
+      "category": "developer-education",
+      "format": "video",
+      "title": "Pi Coding Agent (The Only Claude Code Competitor)",
+      "url": "https://youtu.be/tD6oiWLkXq4?si=fdDLkyZmdTdfA3Da",
+      "platform": "youtube",
+      "companyText": "Pi",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-openclaw-agent-architecture-video",
+      "category": "developer-education",
+      "format": "video",
+      "title": "OpenClaw Agent Architecture Explained in 10 Mins",
+      "url": "https://youtu.be/o0vHKU0_zlM?si=TWAt3U43P4YcpBhP",
+      "platform": "youtube",
+      "companyText": "OpenClaw",
+      "contributions": [
+        "Produced the developer education video."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "education-openclaw-architecture",
+      "category": "developer-education",
+      "format": "blog",
+      "title": "Understanding OpenClaw architecture",
+      "url": "https://x.com/GargEtisha/status/2051323883584926057",
+      "platform": "x",
+      "companyText": "OpenClaw",
+      "contributions": [
+        "Wrote and produced the technical post."
+      ],
+      "featured": true,
+      "featuredOrder": 5
+    },
+    {
+      "id": "launch-mem0-fundraising-x",
+      "category": "launch",
+      "format": "x-post",
+      "title": "Mem0 fundraising announcement on X",
+      "url": "https://x.com/taranjeetio/status/1983195339382501476",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Helped develop the announcement narrative.",
+        "Coordinated content.",
+        "Supported distribution and amplification."
+      ],
+      "relatedGroupId": "launch-mem0-fundraising",
+      "featured": true,
+      "featuredOrder": 3
+    },
+    {
+      "id": "launch-mem0-fundraising-linkedin",
+      "category": "launch",
+      "format": "linkedin-post",
+      "title": "Mem0 fundraising announcement on LinkedIn",
+      "url": "https://www.linkedin.com/posts/taranjeet7114_mem0-has-raised-24m-to-build-the-universal-ugcPost-7388959980764389377-8M_Z",
+      "platform": "linkedin",
+      "companyText": "Mem0",
+      "contributions": [
+        "Helped develop the announcement narrative.",
+        "Coordinated content.",
+        "Supported distribution and amplification."
+      ],
+      "relatedGroupId": "launch-mem0-fundraising",
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "creator-collaboration-beau-carnes",
+      "category": "creator-collaboration",
+      "format": "video",
+      "title": "Creator collaboration with Beau Carnes",
+      "url": "https://youtu.be/m4ZnZXlOOYM",
+      "platform": "youtube",
+      "companyText": "Mem0",
+      "collaborators": [
+        "Beau Carnes"
+      ],
+      "contributions": [
+        "Researched and selected the creator.",
+        "Negotiated the collaboration.",
+        "Wrote the creator brief.",
+        "Coordinated flexible creator-led execution.",
+        "Coordinated publication.",
+        "Tracked performance."
+      ],
+      "relatedGroupId": "creator-collaborations-mem0",
+      "featured": true,
+      "featuredOrder": 4
+    },
+    {
+      "id": "creator-collaboration-avishek-biswas",
+      "category": "creator-collaboration",
+      "format": "video",
+      "title": "Creator collaboration with Avishek Biswas",
+      "url": "https://youtu.be/n4GPdsQnHqc",
+      "platform": "youtube",
+      "companyText": "Mem0",
+      "collaborators": [
+        "Avishek Biswas"
+      ],
+      "contributions": [
+        "Researched and selected the creator.",
+        "Negotiated the collaboration.",
+        "Wrote the creator brief.",
+        "Coordinated flexible creator-led execution.",
+        "Coordinated publication.",
+        "Tracked performance."
+      ],
+      "relatedGroupId": "creator-collaborations-mem0",
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "creator-collaboration-luuk-alleman",
+      "category": "creator-collaboration",
+      "format": "video",
+      "title": "Creator collaboration with Luuk Alleman",
+      "url": "https://youtu.be/dFfLyCbPzRM",
+      "platform": "youtube",
+      "companyText": "Mem0",
+      "collaborators": [
+        "Luuk Alleman"
+      ],
+      "contributions": [
+        "Researched and selected the creator.",
+        "Negotiated the collaboration.",
+        "Wrote the creator brief.",
+        "Coordinated flexible creator-led execution.",
+        "Coordinated publication.",
+        "Tracked performance."
+      ],
+      "relatedGroupId": "creator-collaborations-mem0",
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "social-mem0-architecture",
+      "category": "social-content",
+      "format": "x-post",
+      "title": "Mem0 architecture",
+      "url": "https://x.com/mem0ai/status/1970946274711994721",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the technical post."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "social-mem0-agent-memory-paper-critique",
+      "category": "social-content",
+      "format": "x-post",
+      "title": "A critique of agent-memory research",
+      "url": "https://x.com/mem0ai/status/2011870851944296812",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the technical post."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "social-mem0-stateful-vs-stateless-agents",
+      "category": "social-content",
+      "format": "x-post",
+      "title": "Stateful versus stateless agents",
+      "url": "https://x.com/mem0ai/status/2001327806064865785",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the technical post."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "social-mem0-gemini-3-mcp",
+      "category": "social-content",
+      "format": "x-post",
+      "title": "Gemini 3 and the Mem0 MCP",
+      "url": "https://x.com/mem0ai/status/1999166286509826110",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the technical post."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    },
+    {
+      "id": "social-mem0-open-source-release",
+      "category": "social-content",
+      "format": "x-post",
+      "title": "Mem0 open-source release",
+      "url": "https://x.com/mem0ai/status/1980680609304572042",
+      "platform": "x",
+      "companyText": "Mem0",
+      "contributions": [
+        "Wrote and produced the launch-related social post."
+      ],
+      "featured": false,
+      "featuredOrder": null
+    }
+  ]
+}
